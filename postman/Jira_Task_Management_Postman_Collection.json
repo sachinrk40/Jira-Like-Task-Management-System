@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Jira Task Management APIs",
+    "_postman_id": "jira-task-management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Sachin\",\n  \"email\":\"sachin@gmail.com\",\n  \"role\":\"ADMIN\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/projects",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Jira Clone\",\n  \"description\":\"Task Management System\",\n  \"createdByUserId\":2\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Projects",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/projects"
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\":\"Create REST APIs\",\n  \"description\":\"Develop User APIs\",\n  \"status\":\"OPEN\",\n  \"priority\":\"HIGH\",\n  \"assignedUserId\":3,\n  \"projectId\":1,\n  \"dueDate\":\"2026-07-10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?page=0&size=10"
+      }
+    },
+    {
+      "name": "Search Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/search?keyword=api&page=0&size=10"
+      }
+    },
+    {
+      "name": "Get Overdue Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/overdue"
+      }
+    },
+    {
+      "name": "Add Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks/1/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\":3,\n  \"commentText\":\"API implementation started\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard Metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dashboard"
+      }
+    }
+  ]
+}
